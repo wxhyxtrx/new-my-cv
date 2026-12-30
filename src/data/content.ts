@@ -158,7 +158,7 @@ export const jobs: Job[] = [
   {
     id: 'qoin',
     role: 'Frontend Engineer',
-    stack: ['React', 'Next.js', 'Ethers.js', 'Web3'],
+    stack: ['React', 'Next.js'],
     items: [
       {
         title: 'SaaS web apps',
