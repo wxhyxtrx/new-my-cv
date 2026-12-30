@@ -1,5 +1,10 @@
 import { useEffect, useRef } from 'react'
 
+// Bell curve: strength in % at even steps from the centre out. A straight fade shows a visible circle.
+const fade = [9, 8.5, 7.1, 5.3, 3.5, 2.1, 1, 0.4, 0]
+  .map((strength) => `color-mix(in srgb, var(--primary) ${strength}%, transparent)`)
+  .join(', ')
+
 /** Soft lime light that follows the mouse. Decoration only: real mouse, motion allowed. Sits behind the cards, so it never covers text. */
 export function CursorLight() {
   const light = useRef<HTMLDivElement>(null)
@@ -27,7 +32,8 @@ export function CursorLight() {
       ref={light}
       aria-hidden
       data-cursor-light
-      className="pointer-events-none fixed top-0 left-0 -z-10 hidden size-175 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--primary)_14%,transparent),transparent)] opacity-0 transition-opacity duration-300 motion-safe:pointer-fine:block"
+      style={{ background: `radial-gradient(closest-side, ${fade})` }}
+      className="pointer-events-none fixed top-0 left-0 -z-10 hidden size-350 opacity-0 transition-opacity duration-300 motion-safe:pointer-fine:block"
     />
   )
 }
