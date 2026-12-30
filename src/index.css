@@ -50,7 +50,7 @@
   --breakpoint-xs: 351px;
   --breakpoint-md: 700px;
   --breakpoint-lg: 1120px;
-  --animate-grow: grow 350ms ease-out backwards;
+  --animate-grow: grow 750ms ease-out backwards;
   @keyframes grow {
     from {
       clip-path: inset(0 100% 0 0 round 10px);
