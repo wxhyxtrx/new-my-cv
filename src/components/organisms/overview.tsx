@@ -1,5 +1,5 @@
-import { Button } from '@/components/atoms/button'
 import { Card } from '@/components/atoms/card'
+import { CvButton } from '@/components/molecules/cv-button'
 import { SocialLinks } from '@/components/molecules/social-links'
 import { ImageSlider } from '@/components/organisms/image-slider'
 import { ProfileSidebar } from '@/components/organisms/profile-sidebar'
@@ -19,11 +19,7 @@ export function Overview() {
           <h1 className="mt-1 text-[clamp(2rem,4vw,3rem)] tracking-[-.025em]">{profile.name}</h1>
           <p className="mt-2">{profile.tagline}</p>
         </div>
-        <Button asChild className="justify-self-start">
-          <a href={profile.cv} download>
-            Download CV
-          </a>
-        </Button>
+        <CvButton href={profile.cv} className="justify-self-start" />
         <div className="flex gap-2.5 lg:flex-col lg:self-start">
           <SocialLinks github={profile.github} linkedin={profile.linkedin} email={profile.email} />
         </div>
