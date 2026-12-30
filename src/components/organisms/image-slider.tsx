@@ -1,20 +1,41 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Button } from '@/components/atoms/button'
-import { NextIcon, PreviousIcon } from '@/components/atoms/icons'
+import { NextIcon, PauseIcon, PlayIcon, PreviousIcon } from '@/components/atoms/icons'
 import { slides } from '@/data/content'
 import { imageUrl } from '@/lib/images'
 
 const visible = slides.filter((slide) => imageUrl(slide.picture.file))
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export function ImageSlider({ className = '' }: { className?: string }) {
   const list = useRef<HTMLUListElement>(null)
+  const [playing, setPlaying] = useState(() => !reducedMotion())
 
   const move = (step: 1 | -1) => {
     const { clientWidth, scrollLeft } = list.current!
     const next = (Math.round(scrollLeft / clientWidth) + step + visible.length) % visible.length
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    list.current!.scrollTo({ left: next * clientWidth, behavior: still ? 'auto' : 'smooth' })
+    list.current!.scrollTo({ left: next * clientWidth, behavior: reducedMotion() ? 'auto' : 'smooth' })
   }
+
+  useEffect(() => {
+    if (!playing) return
+    const ul = list.current!
+    let timer = 0
+    // Restarting on every scroll gives each screen its full time, also after a swipe.
+    const restart = () => {
+      clearInterval(timer)
+      timer = window.setInterval(() => {
+        const inUse = ul.parentElement!.matches(':hover, :has(:focus-visible)')
+        if (!inUse && !document.hidden) move(1)
+      }, 5000)
+    }
+    restart()
+    ul.addEventListener('scroll', restart, { passive: true })
+    return () => {
+      clearInterval(timer)
+      ul.removeEventListener('scroll', restart)
+    }
+  }, [playing])
 
   return (
     <section
@@ -47,6 +68,15 @@ export function ImageSlider({ className = '' }: { className?: string }) {
           </li>
         ))}
       </ul>
+      <Button
+        variant="icon"
+        type="button"
+        className="absolute top-3 right-3 size-11 border-0 bg-secondary hover:bg-border"
+        aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
+        onClick={() => setPlaying(!playing)}
+      >
+        {playing ? <PauseIcon /> : <PlayIcon />}
+      </Button>
       <div className="absolute right-3 bottom-3 flex gap-1.5">
         <Button variant="icon" type="button" className="size-11.5 border-0 bg-secondary hover:bg-border" aria-label="Previous screen" onClick={() => move(-1)}>
           <PreviousIcon />

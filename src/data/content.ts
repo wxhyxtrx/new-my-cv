@@ -130,6 +130,8 @@ const pokedexHome: Picture = {
 export const slides: Slide[] = [
   { target: 'arcadia', title: 'Decision support dashboard', note: 'Arcadia, sample data', picture: dss },
   { target: 'arcadia', title: 'API management portal', note: 'Arcadia, sample data', picture: api },
+  { target: 'qoin', title: 'QoinService', note: 'Qoin, product image', picture: qoinservice },
+  { target: 'qoin', title: 'QoinPayout', note: 'Qoin, product image', picture: qoinpayout },
   { target: 'hoppas', title: 'Point-of-sale system', note: 'Hoppas, sample data', picture: pos },
   { target: 'teman', title: 'TemanBicara', note: 'My project', picture: temanHome },
   { target: 'nihongo', title: 'Nihongo Yuk', note: 'My project', picture: nihongoHome },
