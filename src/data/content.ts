@@ -48,7 +48,10 @@ export const profile = {
   tagline: 'I build web apps with React, Next.js, and TypeScript.',
   about:
     "Frontend developer with 3+ years of experience building responsive web apps in React, Next.js, and TypeScript. I've worked on SaaS platforms, payment gateways, POS systems, and data dashboards, together with UI/UX and backend teams.",
-  currentJob: 'Dashboards and an API management portal for legal entity data.',
+  currentJob: {
+    company: 'A software house and IT consultancy in Indonesia that builds websites, apps, and digital infrastructure.',
+    work: "I'm a contract frontend developer there, building dashboards and an API management portal for legal entity data.",
+  },
   mainTools: 'React, Next.js, TypeScript, Redux, Tailwind CSS',
   degree: { year: '2022', text: 'Bachelor of Computer Science, Stikom PGRI Banyuwangi' },
   intro:

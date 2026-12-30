@@ -32,7 +32,8 @@ export function Overview() {
           <Card className="flex flex-col bg-[linear-gradient(215deg,color-mix(in_srgb,var(--now)_20%,var(--card)),var(--card)_58%)] md:col-span-2">
             <h2 className={cardTitle}>Current job</h2>
             <h3 className="mt-auto pt-11 text-2xl leading-[1.2] md:pt-6 lg:pt-11">{job.name}</h3>
-            <p className="mt-1.5 text-foreground">{profile.currentJob}</p>
+            <p className="mt-2 text-[.9375rem]">{profile.currentJob.company}</p>
+            <p className="mt-2.5 text-foreground">{profile.currentJob.work}</p>
             <a href={`#${job.id}`} className={cardLink}>
               Read about this job
             </a>
