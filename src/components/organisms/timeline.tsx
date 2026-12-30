@@ -22,7 +22,7 @@ export function Timeline({ today, className }: { today: Date; className?: string
         <ul className="flex gap-3.5 text-sm">
           {legend.map(({ label, color }) => (
             <li key={label} className="flex items-center gap-1.5">
-              <i className={`size-3 rounded-[4px] ${color}`} />
+              <i className={`size-3 shrink-0 rounded-[4px] ${color}`} />
               {label}
             </li>
           ))}
