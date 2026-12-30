@@ -1,3 +1,4 @@
+import { RevealImage } from '@/components/atoms/reveal-image'
 import type { Job } from '@/data/content'
 import { imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
@@ -22,12 +23,11 @@ export function JobCard({ title, text, picture, alone }: Props) {
       // Growing by the picture's shape gives pictures in one row the same height, uncropped.
       style={{ flexGrow: picture.width / picture.height }}
     >
-      <img
+      <RevealImage
         src={src}
         width={picture.width}
         height={picture.height}
         alt={picture.alt}
-        loading="lazy"
         className={cn('h-auto w-full rounded-[9px]', picture.dim && 'brightness-80')}
       />
       <div className={cn('mt-3.5', alone && 'md:mt-0')}>

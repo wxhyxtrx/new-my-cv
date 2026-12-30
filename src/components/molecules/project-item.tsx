@@ -1,42 +1,15 @@
-import { useEffect, useRef } from 'react'
+import { RevealImage } from '@/components/atoms/reveal-image'
 import type { Picture, Project } from '@/data/content'
 import { imageUrl } from '@/lib/images'
 import { cn } from '@/lib/utils'
 
 function Shot({ picture, className }: { picture: Picture; className?: string }) {
-  const image = useRef<HTMLImageElement>(null)
-
-  // Fades in once, when it scrolls into view. Without JavaScript or motion the picture is simply there.
-  useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const reveal = image.current!.animate(
-      [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 600, easing: 'ease-out' },
-    )
-    reveal.pause()
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        reveal.play()
-        observer.disconnect()
-      },
-      { threshold: 0.15 },
-    )
-    observer.observe(image.current!)
-    return () => {
-      observer.disconnect()
-      reveal.cancel()
-    }
-  }, [])
-
   return (
-    <img
-      ref={image}
+    <RevealImage
       src={imageUrl(picture.file)}
       width={picture.width}
       height={picture.height}
       alt={picture.alt}
-      loading="lazy"
       className={cn('h-auto w-full rounded-xl object-cover object-left-top', className)}
     />
   )
