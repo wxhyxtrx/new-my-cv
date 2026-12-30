@@ -1,4 +1,4 @@
-import { CvButton } from '@/components/molecules/cv-button'
+import { Button } from '@/components/atoms/button'
 import { profile } from '@/data/content'
 
 const link = 'inline-flex min-h-11 items-center'
@@ -26,7 +26,11 @@ export function Contact() {
         <a href={profile.github} className={link}>
           GitHub
         </a>
-        <CvButton href={profile.cv} />
+        <Button asChild>
+          <a href={profile.cv} download>
+            Download CV
+          </a>
+        </Button>
       </div>
     </section>
   )
