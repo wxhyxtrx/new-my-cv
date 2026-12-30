@@ -3,7 +3,8 @@ import { formatPeriod, type Bar } from '@/lib/timeline'
 
 const fill = { now: 'bg-now', past: 'bg-past', own: 'bg-own' }
 
-export function TimelineBar({ bar, months }: { bar: Bar; months: number }) {
+/** `order`: its place in the one-time opening animation, where the bars grow one after another. */
+export function TimelineBar({ bar, months, order }: { bar: Bar; months: number; order: number }) {
   const { start, span, label } = bar
   const end = start + span
   const inside = label === 'inside'
@@ -16,8 +17,8 @@ export function TimelineBar({ bar, months }: { bar: Bar; months: number }) {
       style={{ gridTemplateColumns: `repeat(${months}, 1fr)` }}
     >
       <span
-        className={cn('row-start-1 h-[2.75rem] rounded-[10px] transition-[filter] duration-150 group-hover:brightness-110', fill[bar.kind])}
-        style={{ gridColumn: `${start} / ${end}` }}
+        className={cn('row-start-1 h-[2.75rem] rounded-[10px] transition-[filter] duration-150 group-hover:brightness-110 motion-safe:animate-grow', fill[bar.kind])}
+        style={{ gridColumn: `${start} / ${end}`, animationDelay: `${order * 150}ms` }}
       />
       <span
         className={cn(

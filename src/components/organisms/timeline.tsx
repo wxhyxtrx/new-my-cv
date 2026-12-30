@@ -42,9 +42,9 @@ export function Timeline({ today, className }: { today: Date; className?: string
           Now
         </em>
         <ol>
-          {bars.map((bar) => (
+          {bars.map((bar, i) => (
             <li key={bar.id}>
-              <TimelineBar bar={bar} months={months} />
+              <TimelineBar bar={bar} months={months} order={i} />
             </li>
           ))}
         </ol>
