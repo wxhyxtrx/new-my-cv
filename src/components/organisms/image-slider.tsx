@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Button } from '@/components/atoms/button'
-import { NextIcon, PauseIcon, PlayIcon, PreviousIcon } from '@/components/atoms/icons'
+import { NextIcon, PreviousIcon } from '@/components/atoms/icons'
 import { slides } from '@/data/content'
 import { imageUrl } from '@/lib/images'
 
@@ -9,7 +9,6 @@ const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').match
 
 export function ImageSlider({ className = '' }: { className?: string }) {
   const list = useRef<HTMLUListElement>(null)
-  const [playing, setPlaying] = useState(() => !reducedMotion())
 
   const move = (step: 1 | -1) => {
     const { clientWidth, scrollLeft } = list.current!
@@ -18,7 +17,7 @@ export function ImageSlider({ className = '' }: { className?: string }) {
   }
 
   useEffect(() => {
-    if (!playing) return
+    if (reducedMotion()) return
     const ul = list.current!
     let timer = 0
     // Restarting on every scroll gives each screen its full time, also after a swipe.
@@ -35,7 +34,7 @@ export function ImageSlider({ className = '' }: { className?: string }) {
       clearInterval(timer)
       ul.removeEventListener('scroll', restart)
     }
-  }, [playing])
+  }, [])
 
   return (
     <section
@@ -68,15 +67,6 @@ export function ImageSlider({ className = '' }: { className?: string }) {
           </li>
         ))}
       </ul>
-      <Button
-        variant="icon"
-        type="button"
-        className="absolute top-3 right-3 size-11 border-0 bg-secondary hover:bg-border"
-        aria-label={playing ? 'Pause slideshow' : 'Play slideshow'}
-        onClick={() => setPlaying(!playing)}
-      >
-        {playing ? <PauseIcon /> : <PlayIcon />}
-      </Button>
       <div className="absolute right-3 bottom-3 flex gap-1.5">
         <Button variant="icon" type="button" className="size-11.5 border-0 bg-secondary hover:bg-border" aria-label="Previous screen" onClick={() => move(-1)}>
           <PreviousIcon />
