@@ -8,7 +8,7 @@ export function PortfolioLayout({ header, children }: { header: ReactNode; child
         Skip to content
       </a>
       {header}
-      <main id="main" className="isolate scroll-mt-15 rounded-[22px] bg-panel p-3.5 md:p-6.5 lg:rounded-[28px]">
+      <main id="main" className="isolate scroll-mt-15 [clip-path:border-box] rounded-[22px] bg-panel p-3.5 md:p-6.5 lg:rounded-[28px]">
         <CursorLight />
         {children}
       </main>
