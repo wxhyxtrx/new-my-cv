@@ -1,5 +1,4 @@
-import assert from 'node:assert/strict'
-import { test } from 'vitest'
+import { assert, test } from 'vitest'
 import { entries } from '../data/content.ts'
 import { buildTimeline, formatPeriod } from './timeline.ts'
 
@@ -37,6 +36,6 @@ test('a wrong visitor clock falls back to the latest start month', () => {
 })
 
 test('periods', () => {
-  assert.equal(formatPeriod('2023-02', '2025-10'), 'Feb 2023 - Oct 2025')
-  assert.equal(formatPeriod('2026-01'), 'Jan 2026 - Present')
+  assert.strictEqual(formatPeriod('2023-02', '2025-10'), 'Feb 2023 - Oct 2025')
+  assert.strictEqual(formatPeriod('2026-01'), 'Jan 2026 - Present')
 })
