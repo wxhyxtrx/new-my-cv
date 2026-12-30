@@ -51,8 +51,8 @@ export const profile = {
   currentJob: 'Dashboards and an API management portal for legal entity data.',
   mainTools: 'React, Next.js, TypeScript, Redux, Tailwind CSS',
   degree: { year: '2022', text: 'Bachelor of Computer Science, Stikom PGRI Banyuwangi' },
-  birthday: '27 November',
-  location: 'Banyuwangi, Indonesia',
+  intro:
+    "I'm based in Banyuwangi, Indonesia, and have worked in frontend since 2023. I turn UI/UX designs into responsive interfaces, connect them to APIs, and build reusable components.",
   cv: '/cv-wahyu-tricahyo-mulyo.pdf',
   email: 'wahyutricahyomulyo@gmail.com',
   whatsapp: { label: '+62 851 7991 1273', url: 'https://wa.me/6285179911273' },

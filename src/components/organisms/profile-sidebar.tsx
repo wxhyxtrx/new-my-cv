@@ -1,11 +1,6 @@
 import { entries, profile, projects } from '@/data/content'
 import { imageUrl } from '@/lib/images'
 
-const facts = [
-  { label: 'Birthday', value: profile.birthday },
-  { label: 'Location', value: profile.location },
-]
-
 export function ProfileSidebar() {
   return (
     <aside
@@ -24,14 +19,7 @@ export function ProfileSidebar() {
           <span className="text-[.9375rem]">{profile.role}</span>
         </div>
       </div>
-      <dl className="col-span-full grid gap-3 md:grid-cols-2 lg:grid-cols-1">
-        {facts.map(({ label, value }) => (
-          <div key={label} className="rounded-xl bg-secondary px-4 py-3 text-[.9375rem]">
-            <dt className="text-[.8125rem]">{label}</dt>
-            <dd className="mt-0.5 text-foreground">{value}</dd>
-          </div>
-        ))}
-      </dl>
+      <p className="col-span-full max-w-[36em] text-[.9375rem] text-pretty">{profile.intro}</p>
       <h2 className="col-span-full mt-3 text-[.9375rem] font-normal text-muted-foreground">My projects</h2>
       {projects.map(({ id, short, pictures: [cover] }) => (
         <a key={id} href={`#${id}`} className="group block rounded-2xl bg-card p-4 no-underline">
