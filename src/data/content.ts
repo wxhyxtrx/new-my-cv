@@ -94,6 +94,14 @@ const qoinservice: Picture = {
   caption: 'Product image from qoin.id',
   dim: true,
 }
+const qoinpayout: Picture = {
+  file: 'qoinpayout-dashboard.webp',
+  width: 1095,
+  height: 706,
+  alt: 'QoinPayout dashboard with a dark side menu, four transfer counters, and a line chart of three transfer types',
+  caption: 'Product image from qoin.id',
+  dim: true,
+}
 const pos: Picture = {
   file: 'hoppas-pos.webp',
   width: 1440,
@@ -158,8 +166,9 @@ export const jobs: Job[] = [
         picture: qoinservice,
       },
       {
-        title: 'Crypto payment gateway',
-        text: 'Built the web app and helped connect the payment system to smart contracts.',
+        title: 'QoinPayout',
+        text: 'Sends money to several bank accounts at once: right away, on a set date, or on repeat.',
+        picture: qoinpayout,
       },
       { title: 'Component library', text: 'Reusable components for new projects.' },
     ],
