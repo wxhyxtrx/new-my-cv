@@ -28,7 +28,7 @@ export function JobCard({ title, text, picture, alone }: Props) {
         height={picture.height}
         alt={picture.alt}
         loading="lazy"
-        className={cn('h-auto w-full rounded-[9px]', picture.dim && 'dark:brightness-80')}
+        className={cn('h-auto w-full rounded-[9px]', picture.dim && 'brightness-80')}
       />
       <div className={cn('mt-3.5', alone && 'md:mt-0')}>
         <h4 className="text-[1.0625rem] leading-[1.3]">{title}</h4>

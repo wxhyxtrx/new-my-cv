@@ -1,17 +1,6 @@
 const line = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, 'aria-hidden': true } as const
 const solid = { viewBox: '0 0 24 24', fill: 'currentColor', 'aria-hidden': true } as const
 
-export const SunIcon = () => (
-  <svg {...line} className="size-5.5">
-    <circle cx="12" cy="12" r="4.5" />
-    <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" />
-  </svg>
-)
-export const MoonIcon = () => (
-  <svg {...line} className="size-5.5">
-    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
-  </svg>
-)
 export const MailIcon = () => (
   <svg {...line} className="size-5">
     <path d="M3 5h18v14H3zM3 6l9 7 9-7" />

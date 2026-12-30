@@ -4,7 +4,7 @@ import { entries } from '@/data/content'
 import { buildTimeline } from '@/lib/timeline'
 
 const legend = [
-  { label: 'Current job', color: 'bg-now ring-[1.5px] ring-now-edge ring-inset' },
+  { label: 'Current job', color: 'bg-now' },
   { label: 'Past jobs', color: 'bg-past' },
   { label: 'My projects', color: 'bg-own' },
 ]

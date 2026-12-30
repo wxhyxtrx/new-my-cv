@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ThemeToggle } from '@/components/molecules/theme-toggle'
 import { sections } from '@/data/content'
 
 function currentSection() {
@@ -35,7 +34,6 @@ export function Header() {
             {label}
           </a>
         ))}
-        <ThemeToggle />
       </nav>
     </header>
   )

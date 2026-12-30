@@ -17,7 +17,7 @@ export type Picture = {
   height: number
   alt: string
   caption?: string
-  dim?: true // tones down a bright picture in dark mode
+  dim?: true // tones down a bright picture
 }
 
 export type Job = {

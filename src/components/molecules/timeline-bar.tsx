@@ -1,7 +1,7 @@
 import { cn } from '@/lib/utils'
 import { formatPeriod, type Bar } from '@/lib/timeline'
 
-const fill = { now: 'bg-now ring-[1.5px] ring-now-edge ring-inset', past: 'bg-past', own: 'bg-own' }
+const fill = { now: 'bg-now', past: 'bg-past', own: 'bg-own' }
 
 export function TimelineBar({ bar, months }: { bar: Bar; months: number }) {
   const { start, span, label } = bar

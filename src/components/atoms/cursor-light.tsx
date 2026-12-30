@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-/** Soft lime light that follows the mouse. Decoration only: dark theme, real mouse, motion allowed. Sits behind the cards, so it never covers text. */
+/** Soft lime light that follows the mouse. Decoration only: real mouse, motion allowed. Sits behind the cards, so it never covers text. */
 export function CursorLight() {
   const light = useRef<HTMLDivElement>(null)
 
@@ -27,7 +27,7 @@ export function CursorLight() {
       ref={light}
       aria-hidden
       data-cursor-light
-      className="pointer-events-none fixed top-0 left-0 -z-10 hidden size-175 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--primary)_14%,transparent),transparent)] opacity-0 transition-opacity duration-300 motion-safe:pointer-fine:dark:block"
+      className="pointer-events-none fixed top-0 left-0 -z-10 hidden size-175 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--primary)_14%,transparent),transparent)] opacity-0 transition-opacity duration-300 motion-safe:pointer-fine:block"
     />
   )
 }

@@ -27,4 +27,4 @@ Pictures in `src/assets/pending` are not committed.
 
 ## Folders
 
-`src/components` follows atomic design: `atoms`, `molecules`, `organisms`, `templates`, `pages`. Only organisms and pages read `content.ts`. Colors for both themes are at the top of `src/index.css`.
+`src/components` follows atomic design: `atoms`, `molecules`, `organisms`, `templates`, `pages`. Only organisms and pages read `content.ts`. Colors are at the top of `src/index.css`.
