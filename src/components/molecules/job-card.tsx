@@ -18,7 +18,7 @@ export function JobCard({ title, text, picture, className }: Job['items'][number
       )}
       <h4 className="text-[1.0625rem] leading-[1.3]">{title}</h4>
       <p className="mt-1 text-[.9375rem]">{text}</p>
-      {src && <p className="mt-2.5 text-[.8125rem] text-muted-foreground">Sample data shown</p>}
+      {src && <p className="mt-2.5 text-[.8125rem] text-muted-foreground">{picture.caption ?? 'Sample data shown'}</p>}
     </div>
   )
 }

@@ -86,6 +86,14 @@ const api: Picture = {
   alt: 'Connection map with agencies on both sides linked to an API portal in the center',
   dim: true,
 }
+const qoinservice: Picture = {
+  file: 'qoinservice-dashboard.webp',
+  width: 1270,
+  height: 722,
+  alt: 'QoinService dashboard with a side menu, three API usage rings, and a table of the latest logs',
+  caption: 'Product image from qoin.id',
+  dim: true,
+}
 const pos: Picture = {
   file: 'hoppas-pos.webp',
   width: 1440,
@@ -145,10 +153,14 @@ export const jobs: Job[] = [
     stack: ['React', 'Next.js', 'Ethers.js', 'Web3'],
     items: [
       {
+        title: 'SaaS web apps',
+        text: "Built web apps for the company's SaaS products, including QoinService, where businesses use Qoin's APIs and track their usage.",
+        picture: qoinservice,
+      },
+      {
         title: 'Crypto payment gateway',
         text: 'Built the web app and helped connect the payment system to smart contracts.',
       },
-      { title: 'SaaS web apps', text: "Built web apps for the company's SaaS products." },
       { title: 'Component library', text: 'Reusable components for new projects.' },
     ],
   },
