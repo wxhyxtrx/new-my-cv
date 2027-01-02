@@ -5,7 +5,7 @@ export function ProfileSidebar() {
   return (
     <aside
       aria-label="Profile and projects"
-      className="flex flex-col gap-3 rounded-card bg-side p-5.5 md:grid md:grid-cols-3 lg:flex"
+      className="flex flex-col gap-3 rounded-card bg-side p-5.5 md:grid md:grid-cols-4 lg:flex"
     >
       <div className="col-span-full mb-1.5 flex items-center gap-3.5 border-b pb-4.5">
         <span

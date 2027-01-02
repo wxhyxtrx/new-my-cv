@@ -18,7 +18,7 @@ export function TimelineBar({ bar, months, order }: { bar: Bar; months: number; 
     >
       <span
         className={cn('row-start-1 h-[2.75rem] rounded-[10px] transition-[filter] duration-150 group-hover:brightness-110 motion-safe:animate-grow', fill[bar.kind])}
-        style={{ gridColumn: `${start} / ${end}`, animationDelay: `${order * 250}ms` }}
+        style={{ gridColumn: `${start} / ${end}`, animationDelay: `${order * 200}ms` }}
       />
       <span
         className={cn(

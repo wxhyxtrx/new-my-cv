@@ -71,6 +71,7 @@ export const entries: Entry[] = [
   { id: 'teman', name: 'TemanBicara', kind: 'own', from: '2025-07' },
   { id: 'arcadia', name: 'Arcadia Global Teknologi', short: 'Arcadia', kind: 'now', from: '2026-01' },
   { id: 'nihongo', name: 'Nihongo Yuk', kind: 'own', from: '2026-12' },
+  { id: 'cinemax', name: 'Cinemax', kind: 'own', from: '2027-01' },
 ]
 
 const dss: Picture = {
@@ -120,6 +121,12 @@ const nihongoHome: Picture = {
   height: 800,
   alt: 'Nihongo Yuk home page in light mode with a study streak and lesson progress',
 }
+const cinemaxHome: Picture = {
+  file: 'cinemax-home.webp',
+  width: 1600,
+  height: 1000,
+  alt: 'Cinemax home page in black and gold with a featured film, its next showtime, and five more posters',
+}
 const pokedexHome: Picture = {
   file: 'pokedex-home.webp',
   width: 1600,
@@ -135,6 +142,7 @@ export const slides: Slide[] = [
   { target: 'hoppas', title: 'Point-of-sale system', note: 'Hoppas, sample data', picture: pos },
   { target: 'teman', title: 'TemanBicara', note: 'My project', picture: temanHome },
   { target: 'nihongo', title: 'Nihongo Yuk', note: 'My project', picture: nihongoHome },
+  { target: 'cinemax', title: 'Cinemax', note: 'My project', picture: cinemaxHome },
   { target: 'pokedex', title: 'Pokédex', note: 'My project', picture: pokedexHome },
 ]
 
@@ -249,6 +257,45 @@ export const projects: Project[] = [
       { file: 'nihongo-flashcard.webp', width: 780, height: 1560, alt: 'Flashcard page on a phone' },
     ],
     layout: 'split',
+  },
+  {
+    id: 'cinemax',
+    short: 'Cinema ticket booking',
+    summary: 'A concept ticket booking app for a cinema in Banyuwangi.',
+    stack: 'React 19, TypeScript, TanStack Router, Tailwind CSS',
+    link: { label: 'Open Cinemax', url: 'https://cinemax-flax.vercel.app' },
+    points: [
+      {
+        title: 'From film to e-ticket',
+        text: 'Pick a film, a showtime, and up to six seats, then get a ticket with a barcode.',
+      },
+      {
+        title: 'A seat map for keyboards too',
+        text: 'Arrow keys move between seats, and taken seats are crossed out, not just recolored.',
+      },
+      {
+        title: 'Concept only',
+        text: 'Not affiliated with New Star Cineplex. Showtimes, seats, and payments are simulated. Film data comes from TMDB.',
+      },
+    ],
+    pictures: [
+      cinemaxHome,
+      {
+        file: 'cinemax-seats.webp',
+        width: 800,
+        height: 500,
+        alt: 'Seat map with two seats picked and the order total beside it',
+        caption: 'Seat map',
+      },
+      {
+        file: 'cinemax-ticket.webp',
+        width: 800,
+        height: 500,
+        alt: 'E-ticket with showtime, seats, and a barcode after a successful payment',
+        caption: 'E-ticket, demo account',
+      },
+    ],
+    layout: 'feature',
   },
   {
     id: 'pokedex',

@@ -5,16 +5,17 @@ import { buildTimeline, formatPeriod } from './timeline.ts'
 const at = (day: string) => buildTimeline(entries, new Date(day + 'T12:00'))
 const pick = (t: ReturnType<typeof at>) => t.bars.map((b) => [b.id, b.start, b.span, b.label])
 
-test('December 2026 matches the mockup', () => {
-  const t = at('2026-12-30')
-  assert.deepEqual([t.years, t.months, t.now], [[2023, 2024, 2025, 2026], 48, 48])
+test('December 2027 fills the fifth year', () => {
+  const t = at('2027-12-30')
+  assert.deepEqual([t.years, t.months, t.now], [[2023, 2024, 2025, 2026, 2027], 60, 60])
   assert.deepEqual(pick(t), [
     ['qoin', 2, 33, 'inside'],
     ['pokedex', 21, 2, 'after'],
-    ['hoppas', 26, 3, 'before'],
-    ['teman', 31, 18, 'before'],
-    ['arcadia', 37, 12, 'before'],
-    ['nihongo', 48, 1, 'before'],
+    ['hoppas', 26, 3, 'after'],
+    ['teman', 31, 30, 'inside'],
+    ['arcadia', 37, 24, 'before'],
+    ['nihongo', 48, 13, 'before'],
+    ['cinemax', 49, 12, 'before'],
   ])
 })
 
@@ -28,11 +29,12 @@ test('January 2027 adds a year and moves Now', () => {
     ['teman', 31, 19, 'before'],
     ['arcadia', 37, 13, 'before'],
     ['nihongo', 48, 2, 'before'],
+    ['cinemax', 49, 1, 'before'],
   ])
 })
 
 test('a wrong visitor clock falls back to the latest start month', () => {
-  assert.deepEqual(at('2020-05-01'), at('2026-12-01'))
+  assert.deepEqual(at('2020-05-01'), at('2027-01-01'))
 })
 
 test('periods', () => {
